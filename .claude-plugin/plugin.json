@@ -1,0 +1,13 @@
+{
+  "name": "live-view-design",
+  "version": "1.0.0",
+  "description": "Watch the page Claude Code is building, live, and step in.",
+  "author": {
+    "name": "Alberto Martín Fernández"
+  },
+  "homepage": "https://github.com/albertomf1979/live-view-design",
+  "repository": "https://github.com/albertomf1979/live-view-design",
+  "license": "MIT",
+  "keywords": ["design", "live-preview", "web", "frontend"],
+  "types": "./types/index.d.ts"
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live View Design</title>
+<link rel="stylesheet" href="/__lvd/look.css">
+<style>
+  form { padding: 14px; }
+  h1 { font-size: 15px; font-weight: 700; margin-bottom: 8px; overflow-wrap: anywhere; }
+  #note { margin-top: 10px; }
+</style>
+</head>
+<body>
+<form id="box">
+  <h1 id="title"></h1>
+  <textarea id="comment" rows="3" maxlength="4000" aria-labelledby="title"></textarea>
+  <div class="row">
+    <button class="button main" id="send"></button>
+    <button class="button" type="button" id="cancel"></button>
+  </div>
+  <p class="warning" id="note" role="status" aria-live="polite"></p>
+</form>
+<script type="module" src="/__lvd/box.js"></script>
+</body>
+</html>

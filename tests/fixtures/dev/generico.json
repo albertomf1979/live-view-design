@@ -1,0 +1,25 @@
+{
+  "kind": "generic",
+  "version": "none",
+  "output": [
+    "> generico@0.0.0 dev",
+    "> node server.mjs",
+    "Listo en el puerto 4010"
+  ],
+  "rootStatus": 200,
+  "root404": null,
+  "stylesheets": [
+    {
+      "tag": "link",
+      "attrs": {
+        "rel": "stylesheet",
+        "href": "/estilos.css"
+      },
+      "head": ":root { --tinta: #1c2620; --verde: #1f5c42; --papel: #ffffff; --salvia: #dfe9d9; }\n* { box-sizing: border-box; }\nbody { margin: 0; background: var(--papel); col"
+    }
+  ],
+  "marks": null,
+  "creates": [],
+  "errors": {},
+  "lock": null
+}

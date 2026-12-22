@@ -1,0 +1,8 @@
+{
+  "name": "live-view-design",
+  "description": "Live View Design: watch the page Claude Code is building, live, and step in.",
+  "owner": { "name": "Alberto Martín Fernández" },
+  "plugins": [
+    { "name": "live-view-design", "source": "./", "description": "Watch the page Claude Code is building, live, and step in." }
+  ]
+}

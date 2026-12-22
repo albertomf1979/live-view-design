@@ -1,0 +1,71 @@
+{
+  "kind": "astro",
+  "version": "astro 7.5.2",
+  "output": [
+    "> astro@0.0.0 dev",
+    "> astro dev",
+    "18:23:58 [vite] connected.",
+    "18:23:58 [types] Generated 530ms",
+    "18:23:58 [vite] connected.",
+    " astro  v7.5.2 ready in 636 ms",
+    "┃ Local    http://localhost:4321/taller",
+    "┃ Network  use --host to expose",
+    "18:23:58 watching for file changes..."
+  ],
+  "rootStatus": 404,
+  "root404": "<!doctype html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta charset=\"utf-8\">\n\t\t<title>404: Not Found</title>\n\t\t\n\t</head>\n\t<body>\n\t\t<main class=\"center\">\n\t\t\t\n\t\t\t<h1><span class=\"statusCode\">404: </span> <span class=\"statusMessage\">Not found</span></h1>\n\t\t\t<p>In your <code>site</code> you have your base path set to <a href=\"/taller\">/taller</a>. Do you want to go there instead?</p>\n<p>Come to our <a href=\"https://astro.build/chat\">Discord</a> if you need help.</p>\n\t\t\t</main>\n\t</body>\n</html>",
+  "stylesheets": [
+    {
+      "tag": "style",
+      "attrs": {
+        "data-vite-dev-id": "/proyecto/src/styles/global.css"
+      },
+      "head": ":root { --tinta: #1c2620; --verde: #1f5c42; --papel: #ffffff; --salvia: #dfe9d9; }\n* { box-sizing: border-box; }\nbody { margin: 0; background: var(--papel); col"
+    },
+    {
+      "tag": "style",
+      "attrs": {
+        "data-vite-dev-id": "/proyecto/src/components/Reparacion.astro?astro&type=style&index=0&lang.css"
+      },
+      "head": ".reparacion[data-astro-cid-va5czbpg] {\n  margin-top: 24px;\n  padding: 16px;\n  background: var(--salvia);\n}\n"
+    }
+  ],
+  "marks": {
+    "html": "<article class=\"reparacion\" data-astro-cid-va5czbpg=\"\"><h2 data-astro-cid-va5czbpg=\"\">Revisión completa</h2><p data-astro-cid-va5czbpg=\"\">45 €</p></article>",
+    "own": [],
+    "vue": null,
+    "svelte": null,
+    "react": null
+  },
+  "creates": [
+    ".astro"
+  ],
+  "errors": {
+    "syntax": {
+      "overlay": "astro",
+      "saved": "\n\n<div id=\"backdrop\">\n  <div id=\"layout\">\n    <div id=\"theme-toggle-wrapper\">\n      <div>\n        <input type=\"checkbox\" class=\"theme-toggle-checkbox\" id=\"chk\">\n        <label id=\"theme-toggle-label\" for=\"chk\">\n          \n          \n          <div id=\"theme-toggle-ball\">\n            <span class=\"sr-only\">Use dark theme</span>\n          </div>\n        </label>\n      </div>\n    </div>\n    <header id=\"header\">\n      <section id=\"header-left\">\n        <h2 id=\"name\">CompilerError</h2>\n        <h1 id=\"title\">An error occurred.</h1>\n      </section>\n      <div id=\"houston-overlay\"></div>\n      <div id=\"houston\">\n        \n      </div>\n    </header>\n\n    <section id=\"message-hints\">\n      <section id=\"message\">\n        <span id=\"message-icon\">\n          \n        </span>\n        <div id=\"message-content\">Unexpected flag p in regular expression literal (The stacktrace appears to be already rewritten by something else, but was passed to vite.ssrFixStacktrace. This may cause incorrect stacktraces.)</div>\n      </section>\n      <section id=\"hint\">\n        <span id=\"hint-icon\">\n          \n        </span>\n        <div id=\"hint-content\">The allowed flags are <code>gimsuydv</code></div>\n      </section>\n    </section>\n\n\t\t<section id=\"code\">\n\t\t\t<header>\n\t\t\t\t<h2 title=\"/proyecto/src/components/Reparacion.astro:4:57\">components/Reparacion.astro:4:57</h2>\n\t\t\t<div class=\"link\"><button>Open in editor</button></div></header>\n\t\t\t<div id=\"code-content\"><pre class=\"shiki css-variables\" tabindex=\"0\"><code><span class=\"line\"><span>---</span></span>\n<span class=\"line\"><span>const</span><span> { </span><span>titulo</span><span>,</span><span> precio</span><span> } </span><span>=</span><span> Astro</span><span>.props</span></span>\n<span class=\"line\"><span>---</span></span>\n<span class=\"line error-line\"><span>&lt;</span><span>article</span><span> class</span><span>=</span><span>\"reparacion\"</span><span>&gt;&lt;</span><span>h2</span><span>&gt;{titulo</span><span>&lt;/</span><span>h2</span><span>&gt;</span><span>&lt;</span><span>p</span><span>&gt;{precio}&lt;/</span><span>p</span><span>&gt;</span><span>&lt;/</span><span>article</span><span>&gt;</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span>&lt;</span><span>style</span><span>&gt;</span></span>\n<span class=\"line\"><span>  .reparacion</span><span> { </span><span>margin-top</span><span>:</span><span> 24</span><span>px</span><span>; </span><span>padding</span><span>:</span><span> 16</span><span>px</span><span>; </span><span>background</span><span>:</span><span> var</span><span>(--salvia)</span><span>; }</span></span>\n<span class=\"line\"><span>&lt;/</span><span>style</span><span>&gt;</span></span>\n<span class=\"line\"></span></code></pre></div>\n\t\t</section>\n\n    \n\n    <section id=\"cause\">\n      <h2>Cause</h2>\n      <div id=\"cause-content\"></div>\n    </section>\n  </div>\n</div>\n",
+      "loaded": true,
+      "status": 500
+    },
+    "rendered": {
+      "overlay": "astro",
+      "saved": "\n\n<div id=\"backdrop\">\n  <div id=\"layout\">\n    <div id=\"theme-toggle-wrapper\">\n      <div>\n        <input type=\"checkbox\" class=\"theme-toggle-checkbox\" id=\"chk\">\n        <label id=\"theme-toggle-label\" for=\"chk\">\n          \n          \n          <div id=\"theme-toggle-ball\">\n            <span class=\"sr-only\">Use dark theme</span>\n          </div>\n        </label>\n      </div>\n    </div>\n    <header id=\"header\">\n      <section id=\"header-left\">\n        <h2 id=\"name\">Error</h2>\n        <h1 id=\"title\">An error occurred.</h1>\n      </section>\n      <div id=\"houston-overlay\"></div>\n      <div id=\"houston\">\n        \n      </div>\n    </header>\n\n    <section id=\"message-hints\">\n      <section id=\"message\">\n        <span id=\"message-icon\">\n          \n        </span>\n        <div id=\"message-content\">sin precio (The stacktrace appears to be already rewritten by something else, but was passed to vite.ssrFixStacktrace. This may cause incorrect stacktraces.)</div>\n      </section>\n      <section id=\"hint\">\n        <span id=\"hint-icon\">\n          \n        </span>\n        <div id=\"hint-content\"></div>\n      </section>\n    </section>\n\n\t\t<section id=\"code\">\n\t\t\t<header>\n\t\t\t\t<h2 title=\"/proyecto/src/components/Reparacion.astro:3:1\">components/Reparacion.astro:3:1</h2>\n\t\t\t<div class=\"link\"><button>Open in editor</button></div></header>\n\t\t\t<div id=\"code-content\"><pre class=\"shiki css-variables\" tabindex=\"0\"><code><span class=\"line\"><span>---</span></span>\n<span class=\"line\"><span>const</span><span> { </span><span>titulo</span><span>,</span><span> precio</span><span> } </span><span>=</span><span> Astro</span><span>.props</span></span>\n<span class=\"line error-line\"><span>throw</span><span> new</span><span> Error</span><span>(</span><span>'sin precio'</span><span>)</span></span>\n<span class=\"line\"><span>---</span></span>\n<span class=\"line\"><span>&lt;</span><span>article</span><span> class</span><span>=</span><span>\"reparacion\"</span><span>&gt;&lt;</span><span>h2</span><span>&gt;{titulo}&lt;/</span><span>h2</span><span>&gt;&lt;</span><span>p</span><span>&gt;{precio}&lt;/</span><span>p</span><span>&gt;&lt;/</span><span>article</span><span>&gt;</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span>&lt;</span><span>style</span><span>&gt;</span></span>\n<span class=\"line\"><span>  .reparacion</span><span> { </span><span>margin-top</span><span>:</span><span> 24</span><span>px</span><span>; </span><span>padding</span><span>:</span><span> 16</span><span>px</span><span>; </span><span>background</span><span>:</span><span> var</span><span>(--salvia)</span><span>; }</span></span>\n<span class=\"line\"><span>&lt;/</span><span>style</span><span>&gt;</span></span>\n<span class=\"line\"></span></code></pre></div>\n\t\t</section>\n\n    \n\n    <section id=\"cause\">\n      <h2>Cause</h2>\n      <div id=\"cause-content\"></div>\n    </section>\n  </div>\n</div>\n",
+      "loaded": true,
+      "status": 200
+    }
+  },
+  "lock": {
+    "pid": 27831,
+    "port": 4321,
+    "url": "http://localhost:4321",
+    "urls": {
+      "local": [
+        "http://localhost:4321/"
+      ],
+      "network": [],
+      "networkInterfaceNames": []
+    },
+    "background": false,
+    "startedAt": "2026-12-21T17:23:58.919Z"
+  }
+}

@@ -1,0 +1,37 @@
+/* What the console and the comment box share: a light table, white paper, and a red pencil that only marks
+   what the person does. Dark text on light, white on the two dark buttons; nothing dimmed. */
+:root {
+  --table: #e3e9ed;
+  --paper: #ffffff;
+  --ink: #16202a;
+  --ink-2: #3b4854;   /* second to read: 9:1 on paper */
+  --edge: #697783;    /* controls: 4.5:1 */
+  --line: #c2ccd4;
+  --action: #1b3a57;
+  --pencil: #b3123b;
+  --type: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 var(--type); font-variant-numeric: tabular-nums; }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+button, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; background: var(--paper); border: 1px solid var(--edge); border-radius: 6px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.button:hover { border-color: var(--ink); }
+.button.main { background: var(--action); border-color: var(--action); color: #fff; }
+.button.main:hover { background: #122a41; }
+.button.mark { background: var(--pencil); border-color: var(--pencil); color: #fff; }
+.button.mark:hover { background: #8f0c2e; }
+.button svg { flex: none; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+textarea { display: block; width: 100%; resize: vertical; padding: 9px 11px; background: #fff; border: 1px solid var(--edge); border-radius: 6px; }
+.warning { padding: 10px 12px; background: #fff3cf; border: 1px solid #8a6a00; border-radius: 6px; overflow-wrap: anywhere; }
+.warning:empty { display: none; }
+/* With a finger: room to hit each control, and letters under which the iPhone does not enlarge the page to write. */
+@media (pointer: coarse) {
+  .button { min-height: 44px; min-width: 44px; justify-content: center; }
+  textarea { font-size: 16px; }
+}

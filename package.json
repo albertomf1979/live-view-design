@@ -1,0 +1,14 @@
+{
+  "name": "live-view-design",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Watch the page Claude Code is building, live, and step in.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --import ./tests/setup.mjs --test tests/*.test.mjs",
+    "test:mod": "claude plugin test .",
+    "validate": "claude plugin validate ."
+  }
+}

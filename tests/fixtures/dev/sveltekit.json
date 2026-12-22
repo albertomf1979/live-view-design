@@ -1,0 +1,63 @@
+{
+  "kind": "sveltekit",
+  "version": "@sveltejs/kit 3.5.3",
+  "output": [
+    "> sveltekit@0.0.0 dev",
+    "> vite dev",
+    "6:26:00 PM [vite] (ssr) connected.",
+    "  VITE v8.4.5  ready in 497 ms",
+    "  ➜  Local:   http://localhost:5173/",
+    "  ➜  Network: use --host to expose"
+  ],
+  "rootStatus": 200,
+  "root404": null,
+  "stylesheets": [
+    {
+      "tag": "style",
+      "attrs": {
+        "type": "text/css",
+        "data-vite-dev-id": "/proyecto/src/estilos.css"
+      },
+      "head": ":root { --tinta: #1c2620; --verde: #1f5c42; --papel: #ffffff; --salvia: #dfe9d9; }\n* { box-sizing: border-box; }\nbody { margin: 0; background: var(--papel); col"
+    },
+    {
+      "tag": "style",
+      "attrs": {
+        "type": "text/css",
+        "data-vite-dev-id": "/proyecto/src/lib/Reparacion.svelte?svelte&type=style&lang.css"
+      },
+      "head": "\n  .reparacion.svelte-icun35 { margin-top: 24px; padding: 16px; background: var(--salvia); }\n .svelte-icun35{}"
+    }
+  ],
+  "marks": {
+    "html": "<article class=\"reparacion svelte-icun35\"><h2 class=\"svelte-icun35\">Revisión completa</h2><p class=\"svelte-icun35\">45 €</p></article>",
+    "own": [
+      "__svelte_meta"
+    ],
+    "vue": null,
+    "svelte": {
+      "file": "src/lib/Reparacion.svelte",
+      "line": 5,
+      "column": 0
+    },
+    "react": null
+  },
+  "creates": [
+    ".svelte-kit"
+  ],
+  "errors": {
+    "syntax": {
+      "overlay": "vite",
+      "saved": "<div class=\"backdrop\" part=\"backdrop\"><div class=\"window\" part=\"window\"><pre class=\"message\" part=\"message\"><span class=\"plugin\" part=\"plugin\">[plugin:vite-plugin-svelte:compile] </span><span class=\"message-body\" part=\"message-body\">/proyecto/src/lib/Reparacion.svelte:5:41 Invalid regular expression flag\nhttps://svelte.dev/e/js_parse_error</span></pre><pre class=\"file\" part=\"file\">Reparacion.svelte:5:41</pre><pre class=\"frame\" part=\"frame\">3 |  &lt;/script&gt;\n 4 |  \n 5 |  &lt;article class=\"reparacion\"&gt;&lt;h2&gt;{titulo&lt;/h2&gt;&lt;p&gt;{precio}&lt;/p&gt;&lt;/article&gt;\n                                               ^\n 6 |  \n 7 |  &lt;style&gt;</pre><div class=\"tip\" part=\"tip\">Click outside, press <kbd>Esc</kbd> key, or fix the code to dismiss.<br>You can also disable this overlay by setting <code part=\"config-option-name\">server.hmr.overlay</code> to <code part=\"config-option-value\">false</code> in <code part=\"config-file-name\">vite.config.js</code>.</div></div></div>",
+      "loaded": false,
+      "status": 500
+    },
+    "rendered": {
+      "overlay": null,
+      "saved": null,
+      "loaded": false,
+      "status": 500
+    }
+  },
+  "lock": null
+}

@@ -1,0 +1,58 @@
+{
+  "kind": "vite",
+  "version": "vite 8.4.5",
+  "output": [
+    "> vite-vue@0.0.0 dev",
+    "> vite",
+    "Port 5173 is in use, trying another one...",
+    "  VITE v8.4.5  ready in 839 ms",
+    "  ➜  Local:   http://localhost:5174/",
+    "  ➜  Network: use --host to expose"
+  ],
+  "rootStatus": 200,
+  "root404": null,
+  "stylesheets": [
+    {
+      "tag": "style",
+      "attrs": {
+        "type": "text/css",
+        "data-vite-dev-id": "/proyecto/src/Reparacion.vue?vue&type=style&index=0&scoped=6cab72ee&lang.css"
+      },
+      "head": "\n.reparacion[data-v-6cab72ee] { margin-top: 24px; padding: 16px; background: var(--salvia);\n}\n"
+    },
+    {
+      "tag": "style",
+      "attrs": {
+        "type": "text/css",
+        "data-vite-dev-id": "/proyecto/src/estilos.css"
+      },
+      "head": ":root { --tinta: #1c2620; --verde: #1f5c42; --papel: #ffffff; --salvia: #dfe9d9; }\n* { box-sizing: border-box; }\nbody { margin: 0; background: var(--papel); col"
+    }
+  ],
+  "marks": {
+    "html": "<article data-v-6cab72ee=\"\" class=\"reparacion\"><h2 data-v-6cab72ee=\"\">Revisión completa</h2><p data-v-6cab72ee=\"\">45 €</p></article>",
+    "own": [
+      "__vnode",
+      "__vueParentComponent"
+    ],
+    "vue": "/proyecto/src/Reparacion.vue",
+    "svelte": null,
+    "react": null
+  },
+  "creates": [],
+  "errors": {
+    "syntax": {
+      "overlay": "vite",
+      "saved": "<div class=\"backdrop\" part=\"backdrop\"><div class=\"window\" part=\"window\"><pre class=\"message\" part=\"message\"><span class=\"plugin\" part=\"plugin\">[plugin:vue] </span><span class=\"message-body\" part=\"message-body\">Invalid end tag.</span></pre><pre class=\"file\" part=\"file\"><a class=\"file-link\">/proyecto/src/Reparacion.vue:6:47</a></pre><pre class=\"frame\" part=\"frame\">4  |  \n5  |  &lt;template&gt;\n6  |    &lt;article class=\"reparacion\"&gt;&lt;h2&gt;{{ titulo }}&lt;/h3&gt;&lt;p&gt;{{ precio }}&lt;/p&gt;&lt;/article&gt;\n   |                                                 ^\n7  |  &lt;/template&gt;\n8  |</pre><div class=\"tip\" part=\"tip\">Click outside, press <kbd>Esc</kbd> key, or fix the code to dismiss.<br>You can also disable this overlay by setting <code part=\"config-option-name\">server.hmr.overlay</code> to <code part=\"config-option-value\">false</code> in <code part=\"config-file-name\">vite.config.js</code>.</div></div></div>",
+      "loaded": true,
+      "status": 200
+    },
+    "rendered": {
+      "overlay": null,
+      "saved": null,
+      "loaded": false,
+      "status": 200
+    }
+  },
+  "lock": null
+}

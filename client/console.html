@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live View Design</title>
+<link rel="stylesheet" href="/__lvd/look.css">
+<style>
+  body { height: 100dvh; }
+  body { background: var(--table); display: grid; grid-template: "state state" auto "stage notes" minmax(0, 1fr) "strip notes" auto / minmax(0, 1fr) 348px; }
+  h2 { font-size: 15px; font-weight: 700; }
+
+  .top { grid-area: state; display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; min-height: 63px; padding: 12px 20px; background: var(--paper); border-bottom: 1px solid var(--line); }
+  h1 { font-size: 19px; line-height: 1.2; font-weight: 700; overflow-wrap: anywhere; }
+  .claude { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .claude > svg { flex: none; width: 14px; height: 14px; }
+  #state { overflow-wrap: anywhere; }
+  #stop { margin-left: auto; }
+  #down { flex-basis: 100%; }
+
+  .stage { grid-area: stage; display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; padding: 14px 20px 10px; }
+  .head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; min-height: 38px; }
+  #hint { flex: 1 1 280px; max-width: max-content; padding: 5px 12px; background: var(--action); color: #fff; border-radius: 6px; font-weight: 600; line-height: 1.25; }
+  .widths { display: inline-flex; margin-left: auto; border: 1px solid var(--edge); border-radius: 6px; background: var(--paper); }
+  .widths label { position: relative; padding: 6px 12px; font-weight: 600; cursor: pointer; }
+  .widths label:first-child { border-radius: 5px 0 0 5px; }
+  .widths label:last-child { border-radius: 0 5px 5px 0; }
+  .widths label + label { border-left: 1px solid var(--edge); }
+  .widths label:has(:checked) { background: var(--action); color: #fff; }
+  .widths label:has(:focus-visible) { outline: 3px solid var(--action); outline-offset: 2px; z-index: 1; }
+  .widths input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  #past-asked { flex: 1 1 120px; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.3; overflow-wrap: anywhere; }
+  #past-asked:empty { display: none; }
+  #restore { margin-left: auto; }
+  #past-head { scroll-margin: 14px; }
+  .canvas { position: relative; flex: 1; min-height: 0; }
+  /* The live site stays where it was under a checkpoint: only out of sight, so coming back does not load it again. */
+  .web { position: relative; margin: 0 auto; overflow: hidden; background: #fff; }
+  #site { display: block; border: 0; background: #fff; transform-origin: 0 0; }
+  .canvas.old .web { visibility: hidden; }
+  .box { position: absolute; z-index: 1; background: #fff; border: 1px solid var(--edge); border-radius: 8px; box-shadow: 0 8px 28px rgb(22 32 42 / .28); }
+  #past { position: absolute; inset: 0; max-width: 1440px; margin: 0 auto; overflow: auto; background: var(--paper); border: 4px solid var(--pencil); }
+  #past img { display: block; width: 100%; }
+  #past p { padding: 48px; text-align: center; }
+
+  .strip { grid-area: strip; display: flex; align-items: flex-start; gap: 16px; min-width: 0; padding: 10px 20px 16px; }
+  .frames { flex: 1; min-width: 0; margin-left: -6px; }
+  #strip { display: flex; gap: 8px; padding: 6px; overflow-x: auto; scroll-padding: 6px; scroll-snap-type: x proximity; }
+  .frame { display: block; width: 152px; padding: 0; background: none; border: 0; text-align: left; cursor: pointer; scroll-snap-align: end; }
+  .shot { position: relative; display: grid; place-items: center; width: 152px; height: 95px; overflow: hidden; background: var(--paper); border: 1px solid var(--edge); font-size: 13px; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .frame[aria-pressed="true"] .shot { border: 4px solid var(--pencil); }
+  .pencil { position: absolute; right: 4px; top: 4px; width: 30px; height: 30px; }
+  .when, .why { display: block; font-size: 13px; line-height: 1.3; }
+  .when { padding-top: 5px; font-size: 14px; font-weight: 700; }
+  #strip-note { max-width: 60ch; padding: 6px; }
+  #strip-note:empty { display: none; }
+  .make { width: 152px; padding-top: 6px; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+  #made { margin-top: 6px; font-size: 13px; line-height: 1.35; }
+
+  .notes { grid-area: notes; display: flex; flex-direction: column; gap: 22px; overflow: auto; padding: 18px 20px 24px; background: var(--paper); border-left: 1px solid var(--line); }
+  .notes h2 { margin-bottom: 8px; }
+  form label { display: block; margin-bottom: 6px; font-weight: 700; }
+  #note { margin-top: 12px; }
+  #act[hidden] + #note { margin-top: 0; }
+  #comments li { padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; white-space: pre-line; }
+  #comments li:first-child { border-top: 0; padding-top: 0; }
+  .where { color: var(--pencil); font-size: 14px; font-weight: 600; }
+  .how, #activity time { color: var(--ink-2); font-size: 14px; }
+  #activity li { display: grid; grid-template-columns: 48px 1fr; gap: 8px; padding: 4px 0; }
+  #activity span { min-width: 0; overflow-wrap: anywhere; }
+  summary { padding: 3px 0; font-weight: 700; cursor: pointer; }
+  dl { padding-top: 4px; font-size: 14px; }
+  dt { margin-top: 8px; font-weight: 600; }
+  dd { overflow-wrap: anywhere; }
+  .notes a { display: inline-block; padding: 3px 0; color: var(--action); }
+  pre { margin: 4px 0; padding: 8px; background: var(--table); font-size: 13px; white-space: pre-wrap; }
+
+  dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; background: #fff; color: var(--ink); border: 1px solid var(--edge); border-radius: 10px; }
+  dialog::backdrop { background: rgb(22 32 42 / .45); }
+  .body { display: grid; gap: 16px; padding: 22px 24px 8px; }
+  .body > * { min-width: 0; }
+  dialog h2 { font-size: 20px; line-height: 1.25; }
+  dialog h3 { margin-bottom: 4px; font-size: 15px; }
+  dialog li { padding: 2px 0; overflow-wrap: anywhere; }
+  #groups { display: grid; gap: 16px; }
+  #groups:empty { display: none; }
+  fieldset { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+  legend { margin-bottom: 6px; padding: 0; font-weight: 700; }
+  fieldset label { display: flex; align-items: center; gap: 10px; min-height: 28px; overflow-wrap: anywhere; }
+  fieldset input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--pencil); }
+  .foot { position: sticky; bottom: 0; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; padding: 14px 24px 18px; background: #fff; }
+
+  /* No room for the hint and the widths in a line: the site would move under the mouse as one starts to point. */
+  @media (max-width: 1350px) { #live-head:has(#hint:not([hidden])) .widths { display: none; } }
+  @media (max-width: 1020px) {
+    body { height: auto; }
+    body { grid-template: "state" auto "stage" auto "strip" auto "notes" auto / minmax(0, 1fr); }
+    .canvas { flex: none; height: clamp(300px, 64svh, 620px); }
+    .notes { overflow: visible; border-left: 0; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 520px) {
+    .top, .stage, .strip, .notes { padding-left: 14px; padding-right: 14px; }
+    h1, .claude { flex-basis: 100%; }
+    .widths, #restore { margin-left: 0; }
+    .strip { flex-direction: column; }
+    .strip > div { width: 100%; }
+    .make { align-items: flex-start; text-align: left; }
+  }
+  @media (pointer: coarse) {
+    #hint { padding: 8px 12px; }
+    .widths label { display: grid; align-items: center; min-width: 44px; min-height: 44px; padding: 6px 14px; }
+    summary, .notes a { min-height: 44px; padding: 11px 0; }
+    .notes a { min-width: 44px; }
+    fieldset label { min-height: 44px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .beats circle { animation: beat 1.4s ease-in-out infinite; transform-origin: 50% 50%; }
+    @keyframes beat { 50% { transform: scale(.6); } }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1></h1>
+  <div class="claude" role="status">
+    <svg id="mark" viewBox="0 0 14 14" aria-hidden="true"></svg>
+    <span id="state"></span>
+  </div>
+  <button class="button" type="button" id="pause" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg><span></span></button>
+  <button class="button main" type="button" id="continue" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg><span></span></button>
+  <button class="button" type="button" id="stop" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1h10v10H1z" fill="currentColor"/></svg><span></span></button>
+  <p class="warning" id="down" role="alert" hidden></p>
+</header>
+
+<main class="stage">
+  <div class="head" id="live-head">
+    <h2 id="live-title"></h2>
+    <button class="button" type="button" id="pick" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 5V1h4M11 1h4v4M1 11v4h4"/><path d="M8 7l7 3-3 1.2L10.7 14z" fill="currentColor" stroke-linejoin="round"/></svg><span></span></button>
+    <button class="button" type="button" id="leave" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg><span></span></button>
+    <p id="hint" role="status" hidden></p>
+    <div class="widths" role="radiogroup">
+      <label><input type="radio" name="width" value="1440">1440</label>
+      <label><input type="radio" name="width" value="768">768</label>
+      <label><input type="radio" name="width" value="390">390</label>
+    </div>
+  </div>
+  <div class="head" id="past-head" hidden>
+    <h2 id="past-title"></h2>
+    <p id="past-asked"></p>
+    <button class="button mark" type="button" id="restore"></button>
+    <button class="button" type="button" id="back"></button>
+  </div>
+  <div class="canvas">
+    <!-- It may do all a page does, except take the console away with it. -->
+    <div class="web"><iframe id="site" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock allow-presentation"></iframe></div>
+    <div id="past" role="region" aria-labelledby="past-title" tabindex="0" hidden></div>
+  </div>
+</main>
+
+<section class="strip" aria-labelledby="strip-title" hidden>
+  <h2 id="strip-title" hidden></h2>
+  <div class="frames"><ol id="strip"></ol><p id="strip-note"></p></div>
+  <div class="make">
+    <button class="button" type="button" id="make"><svg width="18" height="18" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="#b3123b" stroke-width="3.8" stroke-linecap="round"><path d="M16.5 4.2C9 2.8 3.8 8 4.2 15.2c.4 7 6.6 11.3 12.8 10.3 6.3-1 10-7 8.8-12.8C24.6 7 19 3.6 12.5 5.6"/></svg><span></span></button>
+    <p id="made" role="status"></p>
+  </div>
+</section>
+
+<aside class="notes">
+  <section>
+    <form id="act" hidden>
+      <label for="comment"></label>
+      <textarea id="comment" rows="4" maxlength="4000"></textarea>
+      <div class="row"><button class="button main" id="send"></button></div>
+    </form>
+    <p class="warning" id="note" role="status" aria-live="polite"></p>
+  </section>
+  <section hidden><h2 id="comments-title"></h2><ol id="comments"></ol></section>
+  <section hidden><h2 id="activity-title"></h2><ol id="activity"></ol></section>
+  <details><summary></summary><dl id="about"></dl></details>
+</aside>
+
+<dialog aria-labelledby="restore-title">
+  <div class="body">
+    <h2 id="restore-title"></h2>
+    <fieldset id="folders" hidden><legend></legend></fieldset>
+    <div id="groups"></div>
+    <p id="restore-note"></p>
+    <p class="warning" id="why" role="status" aria-live="polite"></p>
+  </div>
+  <div class="foot">
+    <button class="button" type="button" id="keep" autofocus></button>
+    <button class="button mark" type="button" id="yes" hidden></button>
+  </div>
+</dialog>
+<script type="module" src="/__lvd/console.js"></script>
+</body>
+</html>
